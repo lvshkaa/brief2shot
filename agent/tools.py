@@ -60,8 +60,45 @@ def make_slug(title: str) -> str:
     return slug[:50] or "package"
 
 
+def normalize(text: str) -> str:
+    """Lowercase, single spaces, no final dot: so 'A Girl  in red.' matches 'a girl in red'."""
+    return " ".join(text.lower().split()).rstrip(".")
+
+
+def check_cast(package: dict) -> list[str]:
+    """Consistency rule: a video model does not see other shots, so every shot that shows
+    a cast member must repeat that member's description WORD FOR WORD in its video_prompt."""
+    errors = []
+    by_id = {}
+    for member in package.get("cast") or []:
+        cid = member.get("id", "")
+        if cid in by_id:
+            errors.append(f"cast id '{cid}' is used twice")
+        if len(member.get("description", "")) < 20:
+            errors.append(f"cast '{cid}': description is too short to keep the look consistent")
+        by_id[cid] = member
+
+    used = set()
+    for s in package.get("storyboard") or []:
+        prompt = normalize(s.get("video_prompt", ""))
+        for cid in s.get("cast_ids") or []:
+            member = by_id.get(cid)
+            if member is None:
+                errors.append(f"shot {s.get('shot_number')}: unknown cast id '{cid}'")
+                continue
+            used.add(cid)
+            if normalize(member["description"]) not in prompt:
+                errors.append(f"shot {s.get('shot_number')}: video_prompt must contain the exact description of "
+                              f"'{cid}': \"{member['description']}\"")
+
+    for cid in by_id:
+        if cid not in used:
+            errors.append(f"cast '{cid}' is not used in any shot (add it to cast_ids or remove it)")
+    return errors
+
+
 def validate_package(package: dict) -> list[str]:
-    """Checks the things a JSON schema can't: numbering, timing, platform limits."""
+    """Checks the things a JSON schema can't: numbering, timing, platform limits, cast consistency."""
     errors = []
     shots = package.get("storyboard") or []
     if not shots:
@@ -91,6 +128,8 @@ def validate_package(package: dict) -> list[str]:
         target = package.get("target_seconds", 0)
         if not spec["min_seconds"] <= target <= spec["max_seconds"]:
             errors.append(f"target_seconds {target} is outside {spec['min_seconds']}-{spec['max_seconds']}s for {platform}")
+
+    errors += check_cast(package)
 
     if not errors:
         timing = check_timing([s["duration_seconds"] for s in shots], package.get("target_seconds", 0))
@@ -124,6 +163,13 @@ def package_to_markdown(package: dict) -> str:
         f"- **Tone:** {c['tone']}",
         f"- **Visual style:** {c['visual_style']}",
         "",
+        "## Cast (same description in every prompt)",
+        "",
+    ]
+    for m in package.get("cast") or []:
+        lines.append(f"- **{m['id']}** ({m['kind']}): {m['description']}")
+    lines += [
+        "",
         "## Storyboard",
         "",
         "| # | Time | Shot | Camera | Description | VO | On-screen text | Sound |",
@@ -139,7 +185,9 @@ def package_to_markdown(package: dict) -> str:
         start = end
     lines += ["", "## Video generation prompts", ""]
     for s in package["storyboard"]:
-        lines += [f"**Shot {s['shot_number']}** ({s['duration_seconds']}s)", "```", s["video_prompt"], "```", ""]
+        cast = ", ".join(s.get("cast_ids") or []) or "none"
+        lines += [f"**Shot {s['shot_number']}** ({s['duration_seconds']}s) · cast: {cast}",
+                  "```", s["video_prompt"], "```", ""]
     if package.get("references_used"):
         lines += ["## References used", ""] + [f"- {r}" for r in package["references_used"]]
     return "\n".join(lines) + "\n"
@@ -169,10 +217,13 @@ SHOT_SCHEMA = {
         "voiceover": {"type": "string", "description": "Voiceover line for this shot, empty string if none."},
         "on_screen_text": {"type": "string", "description": "Text on screen, empty string if none."},
         "sound": {"type": "string", "description": "Music / SFX note, empty string if none."},
-        "video_prompt": {"type": "string", "description": "Self-contained prompt for an AI video model."},
+        "cast_ids": {"type": "array", "items": {"type": "string"},
+                     "description": "ids of cast members visible in this shot, empty if none."},
+        "video_prompt": {"type": "string", "description": "Self-contained prompt for an AI video model. "
+                         "Must contain the exact description of every cast member in cast_ids."},
     },
     "required": ["shot_number", "duration_seconds", "shot_size", "camera_movement", "description",
-                 "voiceover", "on_screen_text", "sound", "video_prompt"],
+                 "voiceover", "on_screen_text", "sound", "cast_ids", "video_prompt"],
     "additionalProperties": False,
 }
 
@@ -197,11 +248,26 @@ PACKAGE_SCHEMA = {
             "required": ["logline", "hook", "tone", "visual_style"],
             "additionalProperties": False,
         },
+        "cast": {
+            "type": "array",
+            "description": "Every recurring character, product and location, each with ONE exact visual description.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string", "description": "short id, e.g. 'barista'"},
+                    "kind": {"type": "string", "enum": ["character", "product", "location"]},
+                    "description": {"type": "string", "description": "How it looks, nothing else (no light, no action), "
+                                    "e.g. 'a young woman with a short black bob, round glasses and a red knitted scarf'"},
+                },
+                "required": ["id", "kind", "description"],
+                "additionalProperties": False,
+            },
+        },
         "storyboard": {"type": "array", "items": SHOT_SCHEMA},
         "references_used": {"type": "array", "items": {"type": "string"}},
     },
     "required": ["title", "platform", "aspect_ratio", "target_seconds", "brief_summary", "audience",
-                 "key_message", "concept", "storyboard", "references_used"],
+                 "key_message", "concept", "cast", "storyboard", "references_used"],
     "additionalProperties": False,
 }
 

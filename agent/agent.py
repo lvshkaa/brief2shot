@@ -28,15 +28,22 @@ Work in this order:
 2. Call get_platform_spec for the platform.
 3. Call search_references at least twice: once for ad structure / hooks, once for video prompt writing.
    Follow what the references say. List the files you used in references_used.
-4. Write the concept, then the storyboard shot by shot.
-5. Call check_timing with your shot durations. Adjust until it is ok.
-6. Call save_package with the full package. If it returns problems, fix exactly those and call it again.
+4. Write the concept. Then define the cast: every recurring character, the product and the main location,
+   each with ONE exact visual description of how it LOOKS (age, hair, clothes / cup, colours, materials).
+   No lighting, no action and no other cast member inside a description.
+5. Write the storyboard shot by shot. In every shot list only the cast that is really visible in cast_ids
+   (an interior is not visible in a street shot) and copy each description WORD FOR WORD into the video_prompt.
+   Build each video_prompt as a sentence, not a list of descriptions:
+   "<character description> <does the action of this shot> <in/at location description>.
+    <Camera: shot size and movement>. <Lighting>. <Style and mood>."
+   The action of the shot (pouring, walking, taking the first sip) must be in the prompt.
+6. Call check_timing with your shot durations. Adjust until it is ok.
+7. Call save_package with the full package. If it returns problems, fix exactly those and call it again.
 
 Rules:
 - Never invent facts about the product (prices, specs, awards) that are not in the brief.
 - Each video_prompt must stand on its own: subject, action, setting, camera, lighting, style, mood.
   The video model does not see the other shots.
-- Keep the same names and looks for recurring characters and products across all prompts.
 - Write all package text in English unless the brief asks for another language.
 When the package is saved, reply with one short paragraph about the creative idea."""
 

@@ -4,7 +4,7 @@ Turns an ad brief into a **production package**: concept, timed storyboard, voic
 and a ready **prompt for an AI video model for every shot**.
 
 **Example output:** [examples/nord-coffee-steppe-honey-latte-winter-launch](examples/nord-coffee-steppe-honey-latte-winter-launch/package.md)
-(a real run on a fictional brief: 5 steps, 14 seconds).
+(a real run on a fictional brief with `gpt-5.4-mini`).
 
 Built to explore how agents work under the hood: a hand-written tool-use loop (Claude API or OpenAI API),
 a small RAG layer over the studio's reference notes, and an MCP server that gives the same tools to Claude Code / Claude Desktop.
@@ -23,6 +23,7 @@ brief.md ──► agent loop (LLM) ──► tools (Python) ──► output/<n
 | **Two providers, one loop** | `agent/providers.py` hides the message-format differences between Claude (content blocks, `tool_result` in one user message) and OpenAI (`role: tool` messages). Switch with `LLM_PROVIDER`. |
 | **Manual agent loop, no framework** | ~100 lines in `agent/agent.py`. Every step is visible: tool calls, parallel results returned in one message, error results fed back so the model fixes its own output. |
 | **Validation as a tool** | `save_package` checks shot numbering, durations, platform limits and prompt quality. If it fails, the model gets the list of problems and retries. The run only succeeds with a valid package. |
+| **Visual consistency is enforced in code** | A video model does not see the other shots. So the package has a `cast` (characters, product, location) with one exact description each, and `save_package` rejects any shot whose prompt does not repeat those descriptions word for word. In the example run the model failed this check once and fixed it itself. |
 | **Strict tool schemas** | `strict: true` + `additionalProperties: false`, so tool inputs always match the schema. |
 | **RAG with BM25** | Reference notes are chunked by heading and ranked with BM25 — runs offline, no vector DB. `KnowledgeBase.search()` is the only place to change to switch to embeddings. |
 | **Same tools over MCP** | `mcp_server.py` (FastMCP) exposes the tools, the package schema as a resource and a starter prompt, so Claude Code can act as the producer itself. |
@@ -41,7 +42,7 @@ data/platforms.json  platform specs (aspect ratio, length limits, safe zones)
 briefs/           example brief (fictional brand)
 mcp_server.py     MCP server (stdio)
 run.py            CLI
-tests/            27 tests, the agent loop is tested with fake Claude and OpenAI clients
+tests/            31 tests, the agent loop is tested with fake Claude and OpenAI clients
 ```
 
 ## Run it
@@ -77,7 +78,6 @@ No API key needed: the agent loop is tested with fake clients for both providers
 
 ## Ideas for next steps
 
-- Make the agent reuse one exact character description in every prompt (the example run still varies it slightly).
 - Generate a reference image per character/product, then image-to-video for consistency between shots.
 - Send each `video_prompt` to a video generation API and assemble an animatic.
 - Swap BM25 for embeddings and add the client's brand book as a source.

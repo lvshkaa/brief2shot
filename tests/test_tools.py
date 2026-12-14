@@ -78,3 +78,34 @@ def test_markdown_table_survives_newlines_and_pipes(good_package, tmp_path):
     md = (tmp_path / "steppe-honey-latte-launch" / "package.md").read_text(encoding="utf-8")
     row = [line for line in md.splitlines() if line.startswith("| 1 |")][0]
     assert "Try it this week<br>@nord \\| coffee" in row
+
+
+def test_cast_description_must_be_repeated_word_for_word(good_package):
+    # shot 2 rephrases the product: this is exactly the drift we want to catch
+    good_package["storyboard"][1]["video_prompt"] = "A tasty honey latte in a cup, close up, slow dolly in, warm light."
+    errors = validate_package(good_package)
+    assert len(errors) == 1
+    assert "shot 2" in errors[0] and "exact description of 'latte'" in errors[0]
+
+
+def test_cast_match_ignores_case_spaces_and_final_dot(good_package):
+    good_package["cast"][0]["description"] = "A honey latte in a white  ceramic cup with a cinnamon dusting."
+    assert validate_package(good_package) == []
+
+
+def test_cast_unknown_unused_and_duplicate_ids(good_package):
+    good_package["storyboard"][0]["cast_ids"] = ["latte", "ghost"]
+    good_package["cast"].append({"id": "barista", "kind": "character",
+                                 "description": "a barista with short dark hair and a green apron"})
+    good_package["cast"].append(dict(good_package["cast"][0]))
+    errors = " ".join(validate_package(good_package))
+    assert "unknown cast id 'ghost'" in errors
+    assert "'barista' is not used" in errors
+    assert "used twice" in errors
+
+
+def test_markdown_has_cast_section(good_package, tmp_path):
+    save_package(good_package, tmp_path)
+    md = (tmp_path / "steppe-honey-latte-launch" / "package.md").read_text(encoding="utf-8")
+    assert "## Cast" in md and "**latte** (product)" in md
+    assert "· cast: latte" in md
