@@ -3,6 +3,8 @@
 Turns an ad brief into a **production package**: concept, timed storyboard, voiceover, on-screen text
 and a ready **prompt for an AI video model for every shot**.
 
+**Demo (30 s):** [youtu.be/CAAs4oQ4eBc](https://youtu.be/CAAs4oQ4eBc): the agent run, the package with the cast check, and the same tools inside Claude Code via MCP.
+
 **Example output:** [examples/nord-coffee-steppe-honey-latte-winter-launch](examples/nord-coffee-steppe-honey-latte-winter-launch/package.md)
 (a real run on a fictional brief with `gpt-5.4-mini`).
 The same brief done by **Claude Code through the MCP server**: [examples/claude-code-mcp](examples/claude-code-mcp/nord-coffee-steppe-honey-latte-launch-reels-15s/package.md).
