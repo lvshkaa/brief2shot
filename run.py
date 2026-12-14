@@ -13,6 +13,9 @@ from agent.agent import AgentError, run_agent  # noqa: E402
 
 
 def main():
+    # Windows console may use cp1251 and crash on characters like "é" - force UTF-8
+    sys.stdout.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Turn an ad brief into a production package.")
     parser.add_argument("brief", help="path to a .md or .txt file with the brief")
     parser.add_argument("--out", default="output", help="where to save packages (default: output)")
