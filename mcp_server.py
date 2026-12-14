@@ -20,9 +20,10 @@ mcp = FastMCP("brief2shot")
 
 
 @mcp.tool()
-def search_references(query: str, top_k: int = 3) -> list[dict]:
-    """Search the studio's reference notes: ad structures, hooks, shot grammar, video prompt writing."""
-    return kb.search(query, max(1, min(top_k, 5)))
+def search_references(query: str, top_k: int = 3) -> dict:
+    """Search the studio's reference notes: ad structures, hooks, shot grammar, video prompt writing.
+    The notes are in English: write the query in English keywords, even if the user writes in another language."""
+    return tools.search_references(kb, query, top_k)
 
 
 @mcp.tool()

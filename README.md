@@ -42,7 +42,7 @@ data/platforms.json  platform specs (aspect ratio, length limits, safe zones)
 briefs/           example brief (fictional brand)
 mcp_server.py     MCP server (stdio)
 run.py            CLI
-tests/            31 tests, the agent loop is tested with fake Claude and OpenAI clients
+tests/            32 tests, the agent loop is tested with fake Claude and OpenAI clients
 ```
 
 ## Run it
@@ -80,5 +80,6 @@ No API key needed: the agent loop is tested with fake clients for both providers
 
 - Generate a reference image per character/product, then image-to-video for consistency between shots.
 - Send each `video_prompt` to a video generation API and assemble an animatic.
-- Swap BM25 for embeddings and add the client's brand book as a source.
+- Swap BM25 for multilingual embeddings: keyword search can't match a Russian query to English notes (for now the tool returns a hint and the model retries in English).
+- Add the client's brand book as a source.
 - Eval set of briefs + rubric to compare prompts and models.

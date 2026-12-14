@@ -109,3 +109,14 @@ def test_markdown_has_cast_section(good_package, tmp_path):
     md = (tmp_path / "steppe-honey-latte-launch" / "package.md").read_text(encoding="utf-8")
     assert "## Cast" in md and "**latte** (product)" in md
     assert "· cast: latte" in md
+
+
+def test_search_in_wrong_language_returns_hint():
+    from agent.knowledge import KnowledgeBase
+    from agent.tools import ROOT
+    kb = KnowledgeBase(ROOT / "references")
+    result = run_tool("search_references", {"query": "как сделать хук", "top_k": 3}, kb=kb, output_dir=None)
+    assert result["results"] == []
+    assert "English" in result["hint"]
+    found = run_tool("search_references", {"query": "hook first seconds", "top_k": 3}, kb=kb, output_dir=None)
+    assert found["results"] and "hint" not in found

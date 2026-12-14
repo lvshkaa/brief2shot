@@ -55,6 +55,18 @@ def check_timing(shot_durations: list, target_seconds: float, tolerance: float =
             "difference": difference, "ok": ok, "message": message}
 
 
+NO_RESULTS_HINT = ("No matches. The notes are in English and the search matches words, "
+                   "so write the query in English keywords, e.g. 'hook first seconds'.")
+
+
+def search_references(kb, query: str, top_k: int = 3) -> dict:
+    """Shared by the agent and the MCP server. Empty result comes with a hint instead of a bare []."""
+    results = kb.search(query, max(1, min(int(top_k), 5)))
+    if not results:
+        return {"results": [], "hint": NO_RESULTS_HINT}
+    return {"results": results}
+
+
 def make_slug(title: str) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     return slug[:50] or "package"
@@ -275,7 +287,8 @@ TOOL_DEFINITIONS = [
     {
         "name": "search_references",
         "description": "Search the studio's reference notes (ad structures, shot grammar, "
-                       "video prompt writing, brand tone). Use it before writing the concept and the prompts.",
+                       "video prompt writing, brand tone). Use it before writing the concept and the prompts. "
+                       "The notes are in English: write the query in English keywords.",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -330,8 +343,7 @@ def run_tool(name: str, args: dict, kb, output_dir: Path) -> dict:
     """Runs a tool by name. Never raises: errors go back to the model as {'error': ...}."""
     try:
         if name == "search_references":
-            top_k = max(1, min(int(args.get("top_k", 3)), 5))
-            return {"results": kb.search(args["query"], top_k)}
+            return search_references(kb, args["query"], args.get("top_k", 3))
         if name == "get_platform_spec":
             return get_platform_spec(args["platform"])
         if name == "check_timing":
