@@ -1,0 +1,166 @@
+{
+  "title": "Nord Coffee — Steppe Honey Latte launch (Reels 15s)",
+  "platform": "instagram_reels",
+  "aspect_ratio": "9:16",
+  "target_seconds": 15,
+  "brief_summary": "Launch of the new winter drink Steppe Honey Latte (espresso, steamed milk, local honey, a pinch of cinnamon) at Nord Coffee, a small specialty coffee shop in Astana. Goal: get people to come and try it in the first two weeks. Must show the drink being made, the honey pour and the first sip. CTA: 'Try it this week' + @nordcoffee.kz. No prices, no 'best coffee in town'.",
+  "audience": "Students and young office workers, 18–30, who walk past the shop on the way to work and university.",
+  "key_message": "Freezing outside, warm honey latte inside — try the Steppe Honey Latte this week.",
+  "concept": {
+    "logline": "A frozen student on a snowy Astana morning steps into Nord Coffee and warms up with the first sip of the new Steppe Honey Latte.",
+    "hook": "First 2 seconds: close up of a girl walking toward camera on a snowy street, frost on her scarf, breath cloud in the air, with on-screen question 'Freezing on the way?'. Works with sound off: movement toward camera + question on screen.",
+    "tone": "Warm, cosy, a bit playful. Hard contrast: cold blue street vs warm amber café.",
+    "visual_style": "Vertical 9:16, cinematic, shallow depth of field, 35mm film look. Street shots in cold blue-grey tones, café shots in warm amber light. Macro detail on honey, steam and foam. Fast cuts, 1.5–3 s per shot, cut on action."
+  },
+  "cast": [
+    {
+      "id": "girl",
+      "kind": "character",
+      "description": "a young woman in her early twenties with long straight black hair, a cream knitted beanie, a mustard-yellow puffer jacket and a chunky grey wool scarf"
+    },
+    {
+      "id": "barista",
+      "kind": "character",
+      "description": "a young male barista with short dark curly hair, a thin moustache, a black t-shirt and a dark green canvas apron"
+    },
+    {
+      "id": "latte",
+      "kind": "product",
+      "description": "a tall clear glass mug of latte with visible layers of dark espresso and pale caramel-coloured milk, topped with thick white foam and a dusting of cinnamon, on a round birch-wood saucer"
+    },
+    {
+      "id": "honey",
+      "kind": "product",
+      "description": "a small round glass jar of thick amber honey with a wooden honey dipper"
+    },
+    {
+      "id": "street",
+      "kind": "location",
+      "description": "a snowy city sidewalk with modern glass office buildings, low snowdrifts along the curb and a row of bare trees covered in frost"
+    },
+    {
+      "id": "cafe",
+      "kind": "location",
+      "description": "a small specialty café with a light birch-wood counter, white tiled wall, a chrome espresso machine and a large front window"
+    }
+  ],
+  "storyboard": [
+    {
+      "shot_number": 1,
+      "duration_seconds": 2,
+      "shot_size": "close_up",
+      "camera_movement": "handheld",
+      "description": "HOOK. The girl walks fast toward camera on the snowy street, hunched into her scarf, frost on the wool, a cloud of breath in front of her face. Cold blue morning.",
+      "voiceover": "Freezing on the way?",
+      "on_screen_text": "Freezing on the way?",
+      "sound": "Wind, crunching snow underfoot. Music starts very quiet.",
+      "cast_ids": [
+        "girl",
+        "street"
+      ],
+      "video_prompt": "A young woman in her early twenties with long straight black hair, a cream knitted beanie, a mustard-yellow puffer jacket and a chunky grey wool scarf walks quickly toward the camera, hunched into her scarf, her breath forming a visible cloud of steam, on a snowy city sidewalk with modern glass office buildings, low snowdrifts along the curb and a row of bare trees covered in frost. Close up, handheld camera walking backward in front of her. Cold blue-grey early morning light, light snowfall. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame, empty area in the upper third for a title. Chilly, slightly playful mood."
+    },
+    {
+      "shot_number": 2,
+      "duration_seconds": 1.5,
+      "shot_size": "medium",
+      "camera_movement": "tracking",
+      "description": "Cut on action: the girl pushes the café door open and steps inside from the cold; warm light hits her face, she pulls off her beanie.",
+      "voiceover": "",
+      "on_screen_text": "",
+      "sound": "Door bell jingle, street noise cuts off, warm music kicks in.",
+      "cast_ids": [
+        "girl",
+        "cafe"
+      ],
+      "video_prompt": "A young woman in her early twenties with long straight black hair, a cream knitted beanie, a mustard-yellow puffer jacket and a chunky grey wool scarf steps in through the door from the snowy street and pulls off her beanie, inside a small specialty café with a light birch-wood counter, white tiled wall, a chrome espresso machine and a large front window. Medium shot, tracking shot following her from behind and to the side. Warm amber interior light contrasting with cold blue daylight outside the window. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame. Relief and warmth."
+    },
+    {
+      "shot_number": 3,
+      "duration_seconds": 2,
+      "shot_size": "insert",
+      "camera_movement": "static",
+      "description": "Drink being made: a double espresso shot streams from the machine into the empty glass mug.",
+      "voiceover": "",
+      "on_screen_text": "",
+      "sound": "Espresso machine hiss and drip.",
+      "cast_ids": [
+        "cafe"
+      ],
+      "video_prompt": "A stream of dark espresso with golden crema pours from a chrome portafilter into an empty tall clear glass mug standing on a round birch-wood saucer, in front of the espresso machine in a small specialty café with a light birch-wood counter, white tiled wall, a chrome espresso machine and a large front window. Insert shot, static camera, macro detail. Warm amber light, rising steam. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame. Cosy mood."
+    },
+    {
+      "shot_number": 4,
+      "duration_seconds": 2.5,
+      "shot_size": "extreme_close_up",
+      "camera_movement": "dolly_in",
+      "description": "Honey pour, the hero moment: a thick ribbon of amber honey slowly drips from the wooden dipper into the espresso in slow motion.",
+      "voiceover": "Local honey. Real espresso.",
+      "on_screen_text": "Steppe Honey Latte",
+      "sound": "Soft low 'whoosh', music swells.",
+      "cast_ids": [
+        "honey"
+      ],
+      "video_prompt": "A thick glossy ribbon of amber honey slowly drips from a wooden honey dipper, held above a small round glass jar of thick amber honey with a wooden honey dipper beside it, into a tall clear glass mug of fresh espresso on a light birch-wood counter. Extreme close up, slow dolly in, slow motion. Warm golden backlight making the honey glow, soft steam. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame, empty area in the upper third for a title. Rich, cosy, indulgent mood."
+    },
+    {
+      "shot_number": 5,
+      "duration_seconds": 1.5,
+      "shot_size": "close_up",
+      "camera_movement": "tilt",
+      "description": "The barista finishes the drink: a playful pinch of cinnamon falls onto the thick milk foam.",
+      "voiceover": "",
+      "on_screen_text": "",
+      "sound": "Light 'pinch' sound, music beat.",
+      "cast_ids": [
+        "barista",
+        "latte"
+      ],
+      "video_prompt": "A young male barista with short dark curly hair, a thin moustache, a black t-shirt and a dark green canvas apron sprinkles a pinch of cinnamon from his fingers onto a tall clear glass mug of latte with visible layers of dark espresso and pale caramel-coloured milk, topped with thick white foam and a dusting of cinnamon, on a round birch-wood saucer, at a light birch-wood counter in a small café. Close up, camera tilts down from his smiling face to the cup. Warm amber light. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame. Playful, warm mood."
+    },
+    {
+      "shot_number": 6,
+      "duration_seconds": 2.5,
+      "shot_size": "medium_close_up",
+      "camera_movement": "dolly_in",
+      "description": "First sip: the girl, cheeks still red from the cold, takes the first sip, closes her eyes and smiles. Snowy street visible through the window behind her.",
+      "voiceover": "Warm inside.",
+      "on_screen_text": "",
+      "sound": "Small satisfied 'mmm', music peak.",
+      "cast_ids": [
+        "girl",
+        "latte",
+        "cafe"
+      ],
+      "video_prompt": "A young woman in her early twenties with long straight black hair, a cream knitted beanie, a mustard-yellow puffer jacket and a chunky grey wool scarf, cheeks red from the cold, holds a tall clear glass mug of latte with visible layers of dark espresso and pale caramel-coloured milk, topped with thick white foam and a dusting of cinnamon, on a round birch-wood saucer, takes the first sip, closes her eyes and smiles, sitting by the window of a small specialty café with a light birch-wood counter, white tiled wall, a chrome espresso machine and a large front window, snowy street visible outside. Medium close up, slow dolly in. Warm amber light on her face, cold blue light from the window behind. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame. Cosy, happy mood."
+    },
+    {
+      "shot_number": 7,
+      "duration_seconds": 3,
+      "shot_size": "close_up",
+      "camera_movement": "static",
+      "description": "CTA end frame: the finished latte on the counter by the window, steam rising, snow falling outside. Text card with CTA and handle held on screen for the full 3 s.",
+      "voiceover": "Steppe Honey Latte. Try it this week.",
+      "on_screen_text": "Try it this week · @nordcoffee.kz",
+      "sound": "Music resolves on a soft final chord.",
+      "cast_ids": [
+        "latte",
+        "cafe"
+      ],
+      "video_prompt": "A tall clear glass mug of latte with visible layers of dark espresso and pale caramel-coloured milk, topped with thick white foam and a dusting of cinnamon, on a round birch-wood saucer stands on the counter by the window of a small specialty café with a light birch-wood counter, white tiled wall, a chrome espresso machine and a large front window, gentle steam rising, snow falling softly outside the window. Close up, static camera, product centred in the lower-middle of the frame. Warm amber light inside, soft blue light outside. Cinematic, shallow depth of field, 35mm film look, vertical 9:16 frame, empty area in the upper-middle part of the frame for a title. Calm, cosy, inviting mood."
+    }
+  ],
+  "references_used": [
+    "ad_structures.md — The hook: first 2 seconds",
+    "ad_structures.md — Problem – solution – proof – call to action",
+    "ad_structures.md — Pacing rules of thumb",
+    "ad_structures.md — Call to action",
+    "brand_tone.md — Voiceover rules",
+    "brand_tone.md — On-screen text",
+    "video_prompt_writing.md — One prompt = one shot",
+    "video_prompt_writing.md — Prompt order",
+    "video_prompt_writing.md — Consistency across shots",
+    "video_prompt_writing.md — Text and brand",
+    "shot_grammar.md — Shot grammar"
+  ]
+}

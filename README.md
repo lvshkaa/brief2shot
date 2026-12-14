@@ -5,6 +5,8 @@ and a ready **prompt for an AI video model for every shot**.
 
 **Example output:** [examples/nord-coffee-steppe-honey-latte-winter-launch](examples/nord-coffee-steppe-honey-latte-winter-launch/package.md)
 (a real run on a fictional brief with `gpt-5.4-mini`).
+The same brief done by **Claude Code through the MCP server**: [examples/claude-code-mcp](examples/claude-code-mcp/nord-coffee-steppe-honey-latte-launch-reels-15s/package.md).
+There the validator caught a meaning error: the latte was marked as visible in a shot that only shows espresso, and Claude fixed it on the next call.
 
 Built to explore how agents work under the hood: a hand-written tool-use loop (Claude API or OpenAI API),
 a small RAG layer over the studio's reference notes, and an MCP server that gives the same tools to Claude Code / Claude Desktop.

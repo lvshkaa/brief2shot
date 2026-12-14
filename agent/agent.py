@@ -30,7 +30,8 @@ Work in this order:
    Follow what the references say. List the files you used in references_used.
 4. Write the concept. Then define the cast: every recurring character, the product and the main location,
    each with ONE exact visual description of how it LOOKS (age, hair, clothes / cup, colours, materials).
-   No lighting, no action and no other cast member inside a description.
+   No lighting, no action, no other cast member and nothing around the object (no saucer, table, tools)
+   inside a description: it is copied into every shot, so it must fit every action.
 5. Write the storyboard shot by shot. In every shot list only the cast that is really visible in cast_ids
    (an interior is not visible in a street shot) and copy each description WORD FOR WORD into the video_prompt.
    Build each video_prompt as a sentence, not a list of descriptions:

@@ -268,7 +268,8 @@ PACKAGE_SCHEMA = {
                 "properties": {
                     "id": {"type": "string", "description": "short id, e.g. 'barista'"},
                     "kind": {"type": "string", "enum": ["character", "product", "location"]},
-                    "description": {"type": "string", "description": "How it looks, nothing else (no light, no action), "
+                    "description": {"type": "string", "description": "How it looks, nothing else: no light, no action, and nothing around it "
+                                    "(no saucer, table or tools), so it fits every shot. "
                                     "e.g. 'a young woman with a short black bob, round glasses and a red knitted scarf'"},
                 },
                 "required": ["id", "kind", "description"],
