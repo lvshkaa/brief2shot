@@ -6,9 +6,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from agent.agent import AgentError, run_agent
+# load .env BEFORE importing the agent, so all settings are already in os.environ
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
-load_dotenv()
+from agent.agent import AgentError, run_agent  # noqa: E402
 
 
 def main():
@@ -26,6 +27,9 @@ def main():
         result = run_agent(brief_path.read_text(encoding="utf-8"), output_dir=Path(args.out))
     except AgentError as e:
         sys.exit(f"\nAgent failed: {e}")
+    except Exception as e:
+        # API errors (wrong key, no balance, network): show a short message instead of a traceback
+        sys.exit(f"\nAPI error: {type(e).__name__}: {e}")
 
     print(f"\nDone in {result['steps']} steps, {result['shots']} shots.")
     print(f"Saved to: {result['folder']}")

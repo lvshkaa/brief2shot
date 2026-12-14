@@ -1,0 +1,194 @@
+{
+  "provider": "openai",
+  "model": "gpt-5.4-mini",
+  "steps": 5,
+  "seconds": 14.4,
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool": "get_platform_spec",
+      "input": {
+        "platform": "instagram_reels"
+      },
+      "result": {
+        "platform": "instagram_reels",
+        "aspect_ratio": "9:16",
+        "resolution": "1080x1920",
+        "min_seconds": 7,
+        "max_seconds": 60,
+        "safe_zone": "keep text out of the top 14% and bottom 20% (UI overlays)"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_references",
+      "input": {
+        "query": "ad structure hooks short-form vertical video 15s cold open contrast CTA storyboard pacing",
+        "top_k": 3
+      },
+      "result": {
+        "results": [
+          {
+            "source": "ad_structures.md",
+            "heading": "Ad structures for short video",
+            "text": "These notes are the studio's working rules for short ads (7–60 seconds).",
+            "score": 8.3
+          },
+          {
+            "source": "brand_tone.md",
+            "heading": "Voiceover rules",
+            "text": "About 2.5 words per second is a comfortable pace. A 15 second ad fits around 30–35 words of voiceover, with pauses.\nShort sentences. Talk to one person (\"you\"), not to \"customers\".\nIf the ad works without voiceover, prefer on-screen text: most social video is watched muted.",
+            "score": 6.207
+          },
+          {
+            "source": "video_prompt_writing.md",
+            "heading": "Vertical video",
+            "text": "For 9:16 say \"vertical frame\" and compose for it: subject in the centre, important things away from the top and bottom edges.",
+            "score": 5.045
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_references",
+      "input": {
+        "query": "video prompt writing self-contained prompt subject action setting camera lighting style mood recurring product continuity",
+        "top_k": 3
+      },
+      "result": {
+        "results": [
+          {
+            "source": "video_prompt_writing.md",
+            "heading": "Prompt order",
+            "text": "Write in this order: subject → action → setting → camera (shot size + movement) → lighting → style → mood.\nExample: \"A young barista with short dark hair and a green apron pours steamed milk into a white cup,\nforming a leaf pattern, on a wooden counter in a small sunny café. Close up, slow dolly in.\nSoft morning window light from the left. Cinematic, shallow depth of field, 35mm film look. Calm, cosy mood.\"",
+            "score": 15.852
+          },
+          {
+            "source": "shot_grammar.md",
+            "heading": "Continuity",
+            "text": "Keep the screen direction: if a character walks left to right, keep it in the next shot.\nKeep lighting direction and colour temperature the same inside one scene.\nFor AI video, continuity is the hardest part: describe the same character, clothes and product in every prompt.",
+            "score": 12.149
+          },
+          {
+            "source": "video_prompt_writing.md",
+            "heading": "One prompt = one shot",
+            "text": "A video model generates one continuous shot. Do not describe cuts or several scenes in one prompt.\nDescribe one subject, one main action, one camera move. Typical clip length is 4–10 seconds.",
+            "score": 10.777
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "tool": "check_timing",
+      "input": {
+        "shot_durations": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "target_seconds": 15
+      },
+      "result": {
+        "total_seconds": 15,
+        "target_seconds": 15,
+        "difference": 0,
+        "ok": true,
+        "message": "Timing fits the target."
+      }
+    },
+    {
+      "step": 4,
+      "tool": "save_package",
+      "input": {
+        "package": {
+          "title": "Nord Coffee — Steppe Honey Latte Winter Launch",
+          "platform": "instagram_reels",
+          "aspect_ratio": "9:16",
+          "target_seconds": 15,
+          "brief_summary": "A 15-second Instagram Reels launch film for Nord Coffee in Astana, aimed at students and young office workers who pass the shop on their commute. The spot uses a cold-outside / warm-inside contrast and keeps the focus on the new Steppe Honey Latte; 15 seconds fits the platform well and gives enough room for the drink build, honey pour, and first sip.",
+          "audience": "Students and young office workers, 18–30, in Astana who walk past the café on the way to university or work.",
+          "key_message": "Come in, warm up, and try Nord Coffee’s new Steppe Honey Latte this week.",
+          "concept": {
+            "logline": "A freezing winter walk turns into a cosy coffee break when a passerby follows the glow of Nord Coffee and discovers a warm new Steppe Honey Latte.",
+            "hook": "A quick cold-to-warm visual switch: icy street outside, then a honey pour and steaming latte inside.",
+            "tone": "Warm, cosy, slightly playful, with a clear seasonal contrast.",
+            "visual_style": "Cinematic vertical social ad with natural winter blues outside, amber café light inside, shallow depth of field, soft steam, close-up drink details, and clean on-screen text."
+          },
+          "storyboard": [
+            {
+              "shot_number": 1,
+              "duration_seconds": 3,
+              "shot_size": "wide",
+              "camera_movement": "tracking",
+              "description": "A bundled-up young adult walks past Nord Coffee on a cold Astana winter street, glancing toward the warm café window as steam and golden light spill out.",
+              "voiceover": "Cold outside? Step in.",
+              "on_screen_text": "Cold outside?",
+              "sound": "Quiet winter ambience, soft city footsteps, muffled wind.",
+              "video_prompt": "A young adult in a winter coat and scarf walks past a small specialty coffee shop window on a cold winter street in Astana, looking toward the warm glowing café interior. Wide shot, gentle tracking movement, vertical frame. Blue-gray winter daylight outside, warm amber light from inside. Cinematic, realistic, shallow depth of field. Cozy but chilly mood."
+            },
+            {
+              "shot_number": 2,
+              "duration_seconds": 3,
+              "shot_size": "close_up",
+              "camera_movement": "static",
+              "description": "Inside the café, a barista in a dark apron prepares the Steppe Honey Latte at the counter, with espresso flowing into a cup of steamed milk.",
+              "voiceover": "Meet our new winter drink.",
+              "on_screen_text": "Steppe Honey Latte",
+              "sound": "Espresso machine hiss, cup set down, gentle café room tone.",
+              "video_prompt": "A barista with a dark apron prepares a Steppe Honey Latte in a small specialty coffee shop, pouring fresh espresso into steamed milk in a ceramic cup on a wooden counter. Close-up shot, static camera, vertical frame. Warm café lighting, soft steam visible. Cinematic food and drink style, natural textures, cosy mood."
+            },
+            {
+              "shot_number": 3,
+              "duration_seconds": 3,
+              "shot_size": "insert",
+              "camera_movement": "static",
+              "description": "Close on the honey being poured in a golden ribbon into the latte, with a light dusting of cinnamon visible on top.",
+              "voiceover": "Local honey. A pinch of cinnamon.",
+              "on_screen_text": "Honey + cinnamon",
+              "sound": "Thick honey pour, tiny spoon tap, soft steam hiss.",
+              "video_prompt": "A golden ribbon of local honey pours into a fresh latte with a light pinch of cinnamon on top, on a wooden café counter. Insert shot, static camera, vertical frame. Warm amber lighting, glossy highlights on the honey, soft steam rising. Close, detailed, cinematic food styling, cosy and inviting mood."
+            },
+            {
+              "shot_number": 4,
+              "duration_seconds": 3,
+              "shot_size": "medium_close_up",
+              "camera_movement": "dolly_in",
+              "description": "The same young adult sits by the window inside the café, wrapped in winter layers, lifts the cup, and takes the first sip with a relieved smile.",
+              "voiceover": "One sip, and you’re warm.",
+              "on_screen_text": "One sip = warm",
+              "sound": "Soft cup lift, small satisfied exhale, café ambience.",
+              "video_prompt": "A young adult in a winter coat sits by a café window and takes the first sip of a honey latte, smiling with relief. Medium close-up shot, slow dolly in, vertical frame. Warm interior light on the face, soft winter light through the window in the background. Realistic, cinematic, cosy mood, shallow depth of field."
+            },
+            {
+              "shot_number": 5,
+              "duration_seconds": 3,
+              "shot_size": "medium_close_up",
+              "camera_movement": "static",
+              "description": "Hero shot of the finished Steppe Honey Latte on the counter beside the Nord Coffee logo and a softly blurred winter window beyond.",
+              "voiceover": "Try it this week.",
+              "on_screen_text": "Try it this week\n@nordcoffee.kz",
+              "sound": "Warm music swell, subtle cup clink, gentle fade out.",
+              "video_prompt": "A finished Steppe Honey Latte in a ceramic cup sits on a wooden counter with soft steam rising, inside a cozy specialty coffee shop with a blurred winter window in the background. Medium close-up shot, static camera, vertical frame. Warm amber lighting, clean product hero composition, cinematic food commercial style, inviting and cosy mood."
+            }
+          ],
+          "references_used": [
+            "ad_structures.md",
+            "brand_tone.md",
+            "video_prompt_writing.md",
+            "shot_grammar.md"
+          ]
+        }
+      },
+      "result": {
+        "saved": true,
+        "folder": "output\\nord-coffee-steppe-honey-latte-winter-launch",
+        "shots": 5
+      }
+    }
+  ],
+  "final_text": "Creative idea: we open on the icy Astana street, then pull viewers into the warm café where the Steppe Honey Latte is built in mouthwatering close-ups—especially the honey pour—before ending on the first sip and a simple “Try it this week” CTA."
+}

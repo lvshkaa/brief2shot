@@ -99,6 +99,13 @@ def validate_package(package: dict) -> list[str]:
     return errors
 
 
+def cell(text: str) -> str:
+    """Makes text safe for a markdown table cell (no line breaks, no stray pipes)."""
+    if not text:
+        return "—"
+    return text.replace("|", "\\|").replace("\r", "").replace("\n", "<br>")
+
+
 def package_to_markdown(package: dict) -> str:
     c = package["concept"]
     lines = [
@@ -127,7 +134,7 @@ def package_to_markdown(package: dict) -> str:
         end = start + s["duration_seconds"]
         lines.append(
             f"| {s['shot_number']} | {start:g}–{end:g}s | {s['shot_size']} | {s['camera_movement']} | "
-            f"{s['description']} | {s['voiceover'] or '—'} | {s['on_screen_text'] or '—'} | {s['sound'] or '—'} |"
+            f"{cell(s['description'])} | {cell(s['voiceover'])} | {cell(s['on_screen_text'])} | {cell(s['sound'])} |"
         )
         start = end
     lines += ["", "## Video generation prompts", ""]

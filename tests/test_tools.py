@@ -70,3 +70,11 @@ def test_tool_schemas_are_strict():
         assert tool["strict"] is True
         assert schema["additionalProperties"] is False
         assert set(schema["required"]) == set(schema["properties"])
+
+
+def test_markdown_table_survives_newlines_and_pipes(good_package, tmp_path):
+    good_package["storyboard"][0]["on_screen_text"] = "Try it this week\n@nord | coffee"
+    save_package(good_package, tmp_path)
+    md = (tmp_path / "steppe-honey-latte-launch" / "package.md").read_text(encoding="utf-8")
+    row = [line for line in md.splitlines() if line.startswith("| 1 |")][0]
+    assert "Try it this week<br>@nord \\| coffee" in row

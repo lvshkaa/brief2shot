@@ -50,7 +50,7 @@ def test_full_run_saves_package_and_trace(good_package, kb, tmp_path):
         reply(tool_use("t4", "save_package", {"package": good_package})),  # fixed
         reply(text("Saved: frost to steam."), stop="end_turn"),
     ])
-    result = run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None)
+    result = run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None, provider_name="anthropic")
 
     assert result["saved"] is True
     assert result["steps"] == 4
@@ -73,13 +73,13 @@ def test_full_run_saves_package_and_trace(good_package, kb, tmp_path):
 def test_stops_with_error_if_nothing_saved(kb, tmp_path):
     client = FakeClient([reply(text("Here is an idea..."), stop="end_turn")])
     with pytest.raises(AgentError, match="without saving"):
-        run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None)
+        run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None, provider_name="anthropic")
 
 
 def test_refusal_is_reported(kb, tmp_path):
     client = FakeClient([reply(stop="refusal")])
     with pytest.raises(AgentError, match="declined"):
-        run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None)
+        run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None, provider_name="anthropic")
 
 
 def test_step_limit(kb, tmp_path):
@@ -87,13 +87,13 @@ def test_step_limit(kb, tmp_path):
             for i in range(20)]
     client = FakeClient(loop)
     with pytest.raises(AgentError, match="did not finish"):
-        run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None)
+        run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None, provider_name="anthropic")
 
 
 def test_request_settings(good_package, kb, tmp_path):
     client = FakeClient([reply(tool_use("t1", "save_package", {"package": good_package})),
                          reply(text("ok"), stop="end_turn")])
-    run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None)
+    run_agent("brief", client=client, kb=kb, output_dir=tmp_path, log=lambda *_: None, provider_name="anthropic")
     call = client.calls[0]
     assert call["thinking"] == {"type": "adaptive"}
     assert "tool_choice" not in call
