@@ -1,0 +1,8 @@
+{
+  "_note": "Project defaults, not official platform limits. Edit them for your client.",
+  "instagram_reels": {"aspect_ratio": "9:16", "resolution": "1080x1920", "min_seconds": 7, "max_seconds": 60, "safe_zone": "keep text out of the top 14% and bottom 20% (UI overlays)"},
+  "tiktok": {"aspect_ratio": "9:16", "resolution": "1080x1920", "min_seconds": 7, "max_seconds": 60, "safe_zone": "keep text out of the bottom 25% and the right edge (buttons)"},
+  "youtube_shorts": {"aspect_ratio": "9:16", "resolution": "1080x1920", "min_seconds": 10, "max_seconds": 60, "safe_zone": "keep text out of the bottom 20%"},
+  "youtube": {"aspect_ratio": "16:9", "resolution": "1920x1080", "min_seconds": 15, "max_seconds": 120, "safe_zone": "standard title safe area (inner 90%)"},
+  "tv_spot": {"aspect_ratio": "16:9", "resolution": "1920x1080", "min_seconds": 15, "max_seconds": 30, "safe_zone": "title safe area (inner 90%)"}
+}
